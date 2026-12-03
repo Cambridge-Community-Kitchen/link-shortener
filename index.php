@@ -55,7 +55,7 @@
     $request = $_SERVER['REQUEST_URI'];
     $shorturl_is_valid = false;
     if ($request != "/") {
-        $request_shorturl = substr($request, 1); // converts "/dotd" to "dotd"
+        $request_shorturl = strtolower(substr($request, 1)); // converts "/dotd" to "dotd", and "/DOTD" to "dotd"
         $shorturl_is_valid = array_key_exists($request_shorturl, $shorturl_to_fullurl);
         echo $shorturl_is_valid;
         if ($shorturl_is_valid) {
