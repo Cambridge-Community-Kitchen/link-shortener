@@ -52,9 +52,16 @@ li {
     border: none;
     color: inherit;
 }
+.jump-to-button[class*="signal"] {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+}
 
 
 .short-url-helptext {
+    margin-bottom: 1rem;
+}
+.how-to-edit-helptext {
     margin-bottom: 2rem;
 }
 
@@ -113,9 +120,18 @@ li {
 .stock-organisation {
     background-color: #83827b;
 }
+[class*="signal"] {
+    background-color: #2462dd;
+}
 
-:is(.coding,.volunteers) {
-    color: #cecec3;
+:is(.coding,.volunteers, [class*="signal"]) {
+    color: #f2f2ed;
+}
+.section:is(.coding,.volunteers, [class*="signal"]) a {
+    color: #fdfdf8;
+}
+.section:is(.coding,.volunteersm [class*="signal"]) a:is(:hover,:active) {
+    color: #fdfdf8;
 }
 
 
@@ -132,12 +148,6 @@ li {
 .row a:is(:hover,:active) {
     color: #686868;
 }
-.section:is(.coding,.volunteers) a {
-    color: #f1f1ed;
-}
-.section:is(.coding,.volunteers) a:is(:hover,:active) {
-    color: #d2d2cd;
-}
 .row p {
     margin: 0;
 }
@@ -151,4 +161,8 @@ li {
 .copy-icon svg {
     margin-bottom: -4px;
     height: 14px;
+}
+
+#how-to-edit-links-directory {
+    margin-bottom: 3rem;
 }

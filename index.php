@@ -32,10 +32,18 @@
         "cooking",
         "cooking (TL)",
         "eat-in Tuesdays",
-        "admin/general",
-        "admin/recruitment",
+        "admin:general",
+        "admin:recruitment",
         "stock/organisation",
-        "coding"
+        "coding",
+        "signal",
+        "signal:social",
+        "signal:kitchen",
+        "signal:delivery",
+        "signal:tuesdays",
+        "signal:admin",
+        "signal:recruit and outreach",
+        "signal:working groups",
     ];
 
     // make map for shorturls, to handle instant redirects
@@ -112,6 +120,10 @@
         </p>
     </div>
 
+    <div class="how-to-edit-helptext">
+        <a href="#how-to-edit-links-directory">How to edit this directory</a>
+    </div>
+
     <?php foreach($categories as $category): ?>
         <h2 id="<?= slugify($category) ?>"><?= $category ?></h2>
         <div class="section <?= slugify($category) ?>">
@@ -129,6 +141,15 @@
             <?php endforeach; ?>
         </div>
     <?php endforeach; ?>
+
+    <div id="how-to-edit-links-directory">
+        <h3>What is this link directory? And how can I edit it?</h3>
+        <p>This webpage is a read-only version of the links directory hosted in a google sheet called "CCK document directory".</p>
+        <p>You can only access/edit that sheet if you have a "contributor" group permission. If you want this, please join the Admin signal chat and ask for permission.</p>
+        <p>The code that runs this webpage is at https://github.com/Cambridge-Community-Kitchen/link-shortener. It refetches a csv from the public read-only 2nd tab of the aforementioned google sheet (if whenever a person loads link.cckitchen.uk, the file on the server is one hour old, then it refetches the csv)</p>
+        <p>There is also a very small bit of Apps Script attached to the google sheet that adds a menu button to force refetch the csv.</p>
+        <p>This webpage is hosted on mythic beasts, under the same account as the root domain cckitchen.uk. If you wish for permission to access this account, please join the Coders signal chat and become a trusted member of that group first</p>
+    </div>
 
     <script>
         function copy_shorturl(e) {
